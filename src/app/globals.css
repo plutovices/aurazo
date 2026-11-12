@@ -1,13 +1,35 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #e9e3f8;
+  --foreground: #1f2e30;
 }
 
-@media (prefers-color-scheme: dark) {
+/* @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #2b2323;
+    --foreground: #091531;
   }
+} */
+
+body {
+  min-height: 100vh;
+  background-color: #f5f4ff;
+
+  background-image:
+    radial-gradient(
+      ellipse at 15% 10%,
+      rgba(150, 46, 235, 0.233),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 90% 55%,
+      rgba(45, 17, 146, 0.326),
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 20% 100%,
+      rgba(205, 44, 66, 0.393),
+      transparent 75%
+    );
 }
 
 html {
@@ -42,8 +64,16 @@ a {
   text-decoration: none;
 }
 
+
 @media (prefers-color-scheme: dark) {
   html {
     color-scheme: dark;
   }
+}
+
+
+.container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }

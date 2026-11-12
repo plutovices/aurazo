@@ -3,7 +3,7 @@ import styles from "./page.module.css";
 
 export default function Home() {
   return (
-    <div>Home Page</div>
+    <div className="site-background" >Home Page</div>
             
   );
 }

@@ -1,16 +1,47 @@
 import Link from 'next/link'
-import React from 'react'
+import React from 'react';
+import styles from './navbar.module.css';
 import Image from "next/image";
+
+const links = [
+  {
+    id: 1,
+     url: "/",
+     label: "Home" 
+   },
+  { 
+    id: 2,
+    url: "/company",
+    label: "Company" 
+   },
+  { 
+    id: 3,
+    url: "/services",
+    label: "Services"
+  },
+  { 
+    id: 4,
+    url: "/about",
+    label: "About" 
+  },
+];
 
 const Navbar = () => {
   return (
-    <div>
+    <div className={styles.navbar}>
         <Link href="/" aria-label='Aurazo Home'>
-        <Image src="/aurazo-wordmark.png" alt="Aurazo Logo" width={70} height={70} />
+        <Image src="/aurazo-wordmark.png" alt="Aurazo Logo" width={70} height={25} />
         </Link>
-        <Link href="/contact">Contact</Link>
-        <Link href="/dashboard">Dashboard</Link>
-        <Link href="/about">About</Link>
+        <div className={styles.links}>
+          {links.map((link) => (
+            <Link key={link.id} href={link.url}>
+              {link.label}
+            </Link>
+          ))}
+        </div>
+        <Link href="/contact" aria-label='Contact Us'>
+          <button>Contact Us</button>
+        </Link>
     </div>
   )
 }
