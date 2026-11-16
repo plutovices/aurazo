@@ -1,5 +1,5 @@
 .page {
-  --background: #fafafa;
+  --background: #2f2833;
   --foreground: #fff;
 
   --text-primary: #000;
@@ -147,4 +147,38 @@ a.secondary {
   background: color-mix(in srgb, currentColor 8%, transparent);
   padding: 0.1em 0.4em;
   border-radius: 6px;
+}
+
+
+.hero{
+  position: absolute;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  justify-content: center; 
+  align-items: center;
+  bottom : -35px;
+  gap: 2.5rem;
+}
+
+.heroImage{
+  scale: 0.85;
+  /* position: absolute; */
+  bottom: -60px;
+}
+.heroContent{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.heroContent h1,.heroContent p{
+  color: #ffffffd6;
+  text-align: center;
+}
+
+.heroTitle{
+  font: var(--font-asimovian);
+  font-size: 3rem;
 }

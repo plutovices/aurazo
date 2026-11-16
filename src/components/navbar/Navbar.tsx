@@ -40,7 +40,7 @@ const Navbar = () => {
           ))}
         </div>
         <Link href="/contact" aria-label='Contact Us'>
-          <button>Contact Us</button>
+          <button className={styles.contactButton}>Contact Us</button>
         </Link>
     </div>
   )
