@@ -2,85 +2,120 @@
 /* =========================================
    1. PAGE VARIABLES & GENERAL LAYOUT
 ========================================= */
+/* =========================================
+   1. TOKENS (light by default, dark below)
+========================================= */
 
-.page {
-  /* --background: #2f2833; */
-  /* --foreground: #fff; */
+.container {
+  --ink: #0e1a3b;
+  --ink-soft: #4a5578;
 
-  --text-primary: #0f60d6;
-  --text-secondary: #666;
+  --blue: #0f60d6;
+  --blue-bright: #317feb;
+  --violet: #5b4bff;
 
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
+  --title-from: #0e1a3b;
+  --title-to: #0f60d6;
 
+  --glass: rgba(255, 255, 255, 0.6);
+  --glass-border: rgba(15, 96, 214, 0.18);
+  --glass-hover: rgba(255, 255, 255, 0.9);
+
+  --glow: rgba(49, 127, 235, 0.45);
+  --image-shadow: rgba(15, 40, 120, 0.28);
+
+  /* bubble gradient stops: highlight -> body -> edge */
+  --bubble-a: rgba(255, 255, 255, 0.95);
+  --bubble-b: rgba(226, 212, 255, 0.85);
+  --bubble-c: rgba(49, 127, 235, 0.5);
+
+  min-height: 100svh;
   display: flex;
+  flex-direction: column;
+
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  color: var(--ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  .container {
+    --ink: #f3f1ff;
+    --ink-soft: #a7aecb;
+
+    --title-from: #ffffff;
+    --title-to: #b9c4ff;
+
+    --glass: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(255, 255, 255, 0.14);
+    --glass-hover: rgba(255, 255, 255, 0.12);
+
+    --glow: rgba(80, 120, 255, 0.5);
+    --image-shadow: rgba(0, 0, 0, 0.55);
+
+    --bubble-a: rgba(255, 255, 255, 0.55);
+    --bubble-b: rgba(150, 130, 255, 0.45);
+    --bubble-c: rgba(49, 127, 235, 0.35);
+  }
+}
+
+
+/* =========================================
+   2. HERO LAYOUT
+========================================= */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
   flex: 1;
+  display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
 
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
+  /* top padding leaves room for your navbar */
+  padding: clamp(96px, 14vh, 160px) 24px 0;
+  gap: clamp(40px, 6vh, 72px);
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+
+  max-width: 760px;
+  text-align: center;
 }
 
 
 /* =========================================
-   2. MAIN CONTENT
+   3. TYPOGRAPHY
 ========================================= */
 
-.main {
-  display: flex;
-  flex: 1;
-  width: 100%;
-  max-width: 800px;
-
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-
-  background-color: var(--foreground);
-  padding: 120px 60px;
-}
-
-
-/* =========================================
-   3. INTRO SECTION
-========================================= */
-
-.intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
-}
-
-.intro h1 {
-  max-width: 320px;
-
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-
+.heroTitle {
+  font-size: clamp(2.6rem, 7vw, 5.2rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
   text-wrap: balance;
-  color: var(--text-primary);
+
+  background: linear-gradient(180deg, var(--title-from) 20%, var(--title-to) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
 }
 
-.intro p {
-  max-width: 440px;
-
-  font-size: 18px;
-  line-height: 32px;
-
+.heroDescription {
+  max-width: 520px;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  line-height: 1.6;
+  color: var(--ink-soft);
   text-wrap: balance;
-  color: var(--text-secondary);
-}
-
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
 }
 
 
@@ -90,328 +125,212 @@
 
 .ctas {
   display: flex;
-  flex-direction: row;
-
-  width: 100%;
-  max-width: 440px;
-  gap: 16px;
-
-  font-size: 14px;
-}
-
-.ctas a {
-  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
 
-  height: 40px;
-  width: fit-content;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
 
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-
-  transition: 0.2s;
-  cursor: pointer;
+  font-size: 0.95rem;
   font-weight: 500;
+  text-decoration: none;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
-  gap: 8px;
+.primary {
+  color: #fff;
+  background: linear-gradient(135deg, var(--blue-bright), var(--violet));
+  box-shadow: 0 10px 30px -8px rgba(49, 127, 235, 0.6);
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
+.secondary {
+  color: var(--ink);
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
+.primary:focus-visible,
+.secondary:focus-visible {
+  outline: 2px solid var(--blue-bright);
+  outline-offset: 3px;
+}
 
-/* =========================================
-   5. HOVER EFFECTS
-========================================= */
-
-/* Enable hover only on non-touch devices */
-
+/* hover only on devices that actually hover */
 @media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
+  .primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px -8px rgba(49, 127, 235, 0.75);
   }
 
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
+  .secondary:hover {
+    background: var(--glass-hover);
+    transform: translateY(-2px);
   }
 }
 
 
 /* =========================================
-   6. HERO SECTION
+   5. HERO IMAGE (pinned bottom, cropped ~92%)
 ========================================= */
 
-.hero {
+.heroImageWrap {
   position: relative;
-  isolation: isolate;
+  z-index: 1;
+
+  /* pushes the image to the bottom of the hero */
+  margin-top: auto;
+  width: clamp(230px, 30vw, 340px);
+}
+
+/* soft glow behind the product */
+.heroImageWrap::before {
+  content: "";
+  position: absolute;
+  inset: -15% -45% -5%;
+  z-index: -1;
+
+  background: radial-gradient(closest-side, var(--glow), transparent);
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+.heroImage {
+  position: relative;
   overflow: hidden;
 
-  display: flex;
+  /* image is 290 x 400 -> show 92% of the height: 400 * 0.92 = 368 */
+  aspect-ratio: 290 / 368;
+
+  filter: drop-shadow(0 20px 40px var(--image-shadow));
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.heroImage img {
+  display: block;
   width: 100%;
-
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-
-  bottom: -35px;
-  gap: 2.5rem;
+  height: auto;
 }
 
-
-/* Hero background gradient bubbles */
-
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-
-  z-index: 0;
-  pointer-events: none;
-
-  background:
-    radial-gradient(
-      circle,
-      rgba(40, 110, 255, 0.35) 0%,
-      rgba(40, 110, 255, 0.12) 40%,
-      transparent 70%
-    ),
-    radial-gradient(
-      circle,
-      rgba(65, 85, 255, 0.3) 0%,
-      rgba(65, 85, 255, 0.1) 45%,
-      transparent 70%
-    ),
-    radial-gradient(
-      circle,
-      rgba(0, 145, 255, 0.25) 0%,
-      transparent 70%
-    );
-
-  background-size:
-    220px 220px,
-    280px 280px,
-    160px 160px;
-
-  background-position:
-    12% 25%,
-    85% 30%,
-    72% 85%;
-
-  background-repeat: no-repeat;
-
-  filter: blur(15px);
-}
-
-
-/* Hero text content */
-
-.heroContent {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.heroContent h1,
-.heroContent p {
-  text-align: center;
-}
-
-.heroTitle {
-  font-family: var(--font-asimovian);
-  font-size: 3.4rem;
-  text-transform: uppercase;
-
-  color: var(--text-primary);
-  font-weight: 700;
-}
-
-.heroDescription {
-  color: #403838d6;
-}
-
-
-/* Hero product image */
-
-.heroImage {
-  scale: 0.95;
-
-  /* position: absolute; */
-  position: relative;
-  bottom: -60px;
-
-  z-index: 1;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-
-/* Shadow beneath product image */
-
-.heroImage::after {
-  content: "";
-  position: absolute;
-
-  width: 65%;
-  height: 35px;
-
-  bottom: 5px;
-
-  background: rgba(15, 25, 80, 0.35);
-  filter: blur(25px);
-  border-radius: 50%;
-
-  z-index: 0;
-}
-
-
-/* Keep hero content above background bubbles */
-
-.heroContent,
-.heroImage {
-  position: relative;
-  z-index: 1;
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 
 /* =========================================
-   7. CODE ELEMENT
+   6. FLOATING BUBBLES
 ========================================= */
 
-.code {
-  font-family: var(--font-geist-mono);
-  font-size: 0.9em;
-
-  background: color-mix(in srgb, currentColor 8%, transparent);
-
-  padding: 0.1em 0.4em;
-  border-radius: 6px;
-}
-
-
-/* =========================================
-   8. RESPONSIVE DESIGN
-========================================= */
-
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
-  }
-
-  .intro {
-    gap: 16px;
-  }
-
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
-  }
-}
-
-
-/* Common bubble styling */
 .bubbleOne,
 .bubbleTwo,
 .bubbleThree {
   position: absolute;
+  z-index: 0;
   border-radius: 50%;
   pointer-events: none;
-  z-index: 0;
 
-  background: linear-gradient(
-    135deg,
-    #c9dcff,
-    #e6d7ff 60%,
-    #d8d4ff
+  background: radial-gradient(
+    circle at 30% 25%,
+    var(--bubble-a) 0%,
+    var(--bubble-b) 32%,
+    var(--bubble-c) 100%
   );
 
   box-shadow:
-    inset -8px -8px 18px rgba(130, 120, 200, 0.08),
-    inset 5px 5px 15px rgba(255, 255, 255, 0.5),
-    0 10px 25px rgba(80, 100, 200, 0.08);
+    inset -10px -12px 24px rgba(15, 96, 214, 0.22),
+    inset 6px 6px 16px rgba(255, 255, 255, 0.45),
+    0 18px 40px rgba(49, 127, 235, 0.2);
+
+  animation: float var(--dur) ease-in-out var(--delay) infinite alternate;
 }
 
-/* Bubble 1 - Top right */
 .bubbleOne {
-  width: 125px;
-  height: 125px;
-
-  top: 15%;
-  right: 12%;
-
-  background: linear-gradient(
-    135deg,
-    #ffffff,
-    #e5e1eb,
-    #d2cbdc
-  );
+  width: clamp(72px, 9vw, 130px);
+  aspect-ratio: 1;
+  top: 16%;
+  right: 10%;
+  --float: -18px;
+  --dur: 6s;
+  --delay: 0s;
 }
 
-/* Bubble 2 - Left side */
 .bubbleTwo {
-  width: 130px;
-  height: 130px;
-
-  top: 55%;
-  left: 3%;
-
-  background: linear-gradient(
-    135deg,
-    #c9dcff,
-    #e7d9ff,
-    #d9d0f8
-  );
+  width: clamp(48px, 6vw, 84px);
+  aspect-ratio: 1;
+  top: 50%;
+  left: 7%;
+  --float: -14px;
+  --dur: 7.5s;
+  --delay: -2s;
 }
 
-/* Bubble 3 - Bottom right */
 .bubbleThree {
-  width: 85px;
-  height: 85px;
-
-  bottom: 12%;
-  right: 25%;
-
-  background: linear-gradient(
-    135deg,
-    #d5e5ff,
-    #c9d2ff,
-    #e5d7ff
-  );
+  width: clamp(56px, 7vw, 96px);
+  aspect-ratio: 1;
+  bottom: 22%;
+  right: 18%;
+  --float: -16px;
+  --dur: 8s;
+  --delay: -4s;
 }
 
+@keyframes float {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, var(--float), 0);
+  }
+}
 
 
 /* =========================================
-   9. DARK MODE
+   7. RESPONSIVE + REDUCED MOTION
 ========================================= */
 
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
+@media (max-width: 600px) {
+  .hero {
+    padding-top: 88px;
   }
 
-  .page {
-    --background: #000;
-    --foreground: #000;
+  .bubbleTwo {
+    left: 4%;
+    top: 44%;
+  }
 
-    --text-primary: #ededed;
-    --text-secondary: #999;
+  .bubbleThree {
+    right: 8%;
+  }
+}
 
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
+@media (prefers-reduced-motion: reduce) {
+  .bubbleOne,
+  .bubbleTwo,
+  .bubbleThree,
+  .heroImage {
+    animation: none;
   }
 }
 

@@ -11,18 +11,25 @@
   }
 } */
 
-body {
-  min-height: 100vh;
-  background-color: #d2d6ed;
+/* Add to globals.css (replaces your current body background) */
 
+body {
+  min-height: 100svh;
+  background-color: #f6f3ff;
+  background-repeat: no-repeat;
+  /* fixed keeps the gradient continuous behind the navbar and the page */
+  background-attachment: fixed;
   background-image:
     radial-gradient(
       ellipse at 15% 10%,
-      rgba(226, 212, 255, 0.539),
+      rgba(226, 212, 255, 0.54),
       transparent 45%
     ),
-     /*  */
-    
+    radial-gradient(
+      ellipse at 90% 0%,
+      rgba(49, 127, 235, 0.18),
+      transparent 40%
+    ),
     radial-gradient(
       ellipse at 20% 100%,
       rgba(49, 127, 235, 0.735),
@@ -30,6 +37,29 @@ body {
     );
 }
 
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #0a0b1a;
+    background-image:
+      radial-gradient(
+        ellipse at 15% 10%,
+        rgba(130, 100, 255, 0.28),
+        transparent 45%
+      ),
+      radial-gradient(
+        ellipse at 90% 0%,
+        rgba(49, 127, 235, 0.16),
+        transparent 40%
+      ),
+      radial-gradient(
+        ellipse at 20% 100%,
+        rgba(49, 127, 235, 0.4),
+        transparent 55%
+      );
+  }
+}
+      
+ 
 html {
   height: 100%;
 }
