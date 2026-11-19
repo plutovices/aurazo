@@ -1,9 +1,10 @@
 :root {
-  --background: #e9e3f8;
+  --primary: #023e8a;
   --foreground: #1f2e30;
+   --text-primary: #0f60d6
 }
 
-/* @media (prefers-color-scheme: dark) {
+/* @media (prefers-color-scheme: dark) {x
   :root {
     --background: #2b2323;
     --foreground: #091531;
@@ -12,23 +13,20 @@
 
 body {
   min-height: 100vh;
-  background-color: #2f2833;
+  background-color: #d2d6ed;
 
   background-image:
     radial-gradient(
       ellipse at 15% 10%,
-      rgba(150, 46, 235, 0.233),
+      rgba(226, 212, 255, 0.539),
       transparent 45%
     ),
-    radial-gradient(
-      ellipse at 90% 55%,
-      rgba(45, 17, 146, 0.326),
-      transparent 50%
-    ),
+     /*  */
+    
     radial-gradient(
       ellipse at 20% 100%,
-      rgba(205, 44, 66, 0.393),
-      transparent 75%
+      rgba(49, 127, 235, 0.735),
+      transparent 55%
     );
 }
 
@@ -52,7 +50,6 @@ body {
   font-family: Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
 }
 
 * {

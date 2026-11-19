@@ -39,8 +39,9 @@ const Navbar = () => {
             </Link>
           ))}
         </div>
-        <Link href="/contact" aria-label='Contact Us'>
+        <Link href="/contact" className='{styles.navButtons}' aria-label='Contact Us'>
           <button className={styles.contactButton}>Contact Us</button>
+          {/* <button className={styles.contactButton}>Purchase</button> */}
         </Link>
     </div>
   )

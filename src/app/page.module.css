@@ -1,8 +1,8 @@
 .page {
-  --background: #2f2833;
-  --foreground: #fff;
+  /* --background: #2f2833; */
+  /* --foreground: #fff; */
 
-  --text-primary: #000;
+  --text-primary: #0f60d6;
   --text-secondary: #666;
 
   --button-primary-hover: #383838;
@@ -174,11 +174,17 @@ a.secondary {
 }
 
 .heroContent h1,.heroContent p{
-  color: #ffffffd6;
   text-align: center;
 }
 
 .heroTitle{
-  font: var(--font-asimovian);
-  font-size: 3rem;
+  font-family: var(--font-asimovian);
+  font-size: 3.4rem;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.heroDescription{
+  color: #403838d6;
 }
