@@ -1,9 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./page.module.css";
+import Product from "../components/Product/Product"; 
 
 export default function Home() {
   return (
+    <>
+    
     <div className={`site-background ${styles.container}`}>
       <section className={styles.hero}>
         {/* Floating bubbles (decorative) */}
@@ -14,16 +17,16 @@ export default function Home() {
         <div className={styles.heroContent}>
           <h1 className={styles.heroTitle}>Welcome to Aurazo</h1>
           <p className={styles.heroDescription}>
-            Discover the future of web development with our cutting-edge
-            solutions.
+            Powering your future with clean energy <br/>
+            Uninterrupted Power. Uncompromised Living.
           </p>
 
           <div className={styles.ctas}>
-            <Link href="#" className={styles.primary}>
-              Get started
-            </Link>
             <Link href="#" className={styles.secondary}>
               Purchase now
+            </Link>
+            <Link href="#" className={styles.primary}>
+              Learn more
             </Link>
           </div>
         </div>
@@ -42,5 +45,8 @@ export default function Home() {
         </div>
       </section>
     </div>
+
+    <Product/>
+    </>
   );
 }
