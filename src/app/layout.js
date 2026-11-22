@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono, Asimovian } from "next/font/google";
+import { Geist, Geist_Mono, Asimovian, Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "../components/navbar/Navbar";
 import Footer from "../components/footer/Footer";
@@ -10,8 +10,9 @@ const sora = Sora({
   variable: '--font-sora',
 });
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
+  weight: ['400', '500', '600', '700'],
   subsets: ["latin"],
 });
 
@@ -33,7 +34,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${asimovian.variable} ${sora.variable}`}>
+    <html lang="en" className={`${inter.variable} ${geistMono.variable} ${asimovian.variable} ${sora.variable}`}>
       <body>
         <Navbar />
         {children}
