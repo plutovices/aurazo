@@ -13,10 +13,10 @@ const product = () => {
                     Aurazo Wall Unit 
                 </h2>
                 <p> 
-                    Experience the perfect blend of style and functionality with our Aurazo Wall Unit. <br/> Designed to complement any modern space, it offers both aesthetic appeal and practical storage solutions.
+                    Experience the perfect blend of style and functionality with our Aurazo Wall Unit. It offers both aesthetic appeal and practical storage solutions.
                 </p>
             </div>
-            <div className="product-display">
+            <div className="product-display" style={{ height: '500px' }}>
                 <ThreeScene />
             </div>
         </div>
