@@ -1,6 +1,7 @@
 import React from 'react'
 import styles from "./product.module.css"
-import { Canvas } from '@react-three/fiber';
+import ThreeScene from '../ThreeScene/ThreeScene'
+
 
 const product = () => {
   return (
@@ -16,9 +17,7 @@ const product = () => {
                 </p>
             </div>
             <div className="product-display">
-            <Canvas id="canvas" >
-                <Box></Box>
-            </Canvas>
+                <ThreeScene />
             </div>
         </div>
     </section>
