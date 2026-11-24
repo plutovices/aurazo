@@ -7,7 +7,7 @@ const product = () => {
   return (
     <section id="product-viewer">
         <h2 className={styles.productTitle}>Take A Look</h2>
-        <div className={`${styles.productContainer} glass glass-medium glass-hover wall-unit`}>
+        <div className={`${styles.productContainer}  wall-unit`}>
             <div className={styles.productDescription}>
                 <h2>
                     Aurazo Wall Unit 

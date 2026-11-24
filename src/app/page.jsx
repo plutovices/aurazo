@@ -16,9 +16,8 @@ export default function Home() {
 
         <div className={styles.heroContent}>
           <h1 className={styles.heroTitle}>Welcome to Aurazo</h1>
-          <p className={styles.heroDescription}>
-            Powering your future with clean energy. <br/>
-            Uninterrupted Power. Uncompromised Living.
+          <p className={styles.heroDescription}> 
+            Powering Possibilities. Energizing the Future.
           </p>
 
           <div className={styles.ctas}>

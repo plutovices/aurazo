@@ -57,10 +57,9 @@
   height: 65px;
   position: sticky;
   top: 0;
-  z-index: 1000;
-
-  background: transparent;
-  /* border: 1px solid transparent; */
+  z-index: 1000; 
+  background: #080b14;
+  border: 1px solid transparent;
   /* border-radius: 25px; */
 
   transition: background 0.4s ease, border 0.4s ease;
@@ -68,7 +67,7 @@
 }
 
 .scrolled {
-  background: rgba(15, 15, 22, 0.78);
+  /* background: rgba(15, 15, 22, 0.78); */
   backdrop-filter: blur(45px);
   -webkit-backdrop-filter: blur(35px);
 
@@ -114,9 +113,10 @@
   align-items: center;
   justify-content: center;
 
-  background-color: var(--primary);
-  color: white;
-
+  color: #fff;
+  background: linear-gradient(135deg, var(--blue-bright), var(--violet));
+  box-shadow: 0 10px 30px -8px rgba(49, 127, 235, 0.6);
+  font-size: 14px;
   border: none;
   border-radius: 25px;
   padding: 0.5rem 1rem;

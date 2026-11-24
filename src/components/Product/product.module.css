@@ -19,11 +19,11 @@
     width: min(90%, 1250px);
     max-height: 500px;
     margin: 0 auto;
-    border-radius: 10px;
+    /* border-radius: 10px;
     border: 1px solid rgba(255, 255, 255, 0.08);
     background: rgba(30, 35, 55, 0.58);
     backdrop-filter: blur(25px) saturate(150%);
-   -webkit-backdrop-filter: blur(25px) saturate(150%);
+   -webkit-backdrop-filter: blur(25px) saturate(150%); */
 }
 
 
@@ -77,13 +77,15 @@
     margin-bottom: 1rem;
     font-family: var(--font-inter);
     font-size: 38px;
+    text-align: left;
     font-weight: 700;
     letter-spacing: -0.8px;
 }
 
 .productDescription p{
-    font-family: var(--font-sora);
+    font-family: inherit;
     color: #999797;
+    text-align: left;
 }
 
 .product-display {
