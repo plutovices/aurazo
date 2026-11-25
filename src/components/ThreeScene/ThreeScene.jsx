@@ -29,7 +29,7 @@ const ThreeScene = () => {
   />
 
   <pointLight position={[0, 2, 8]} intensity={2} />
-        <Aurazowallunit scale={0.19} position={[0,0, 0]} rotation={[0, 0, 0]} />
+        <Aurazowallunit scale={0.15} position={[0,0, 0]} rotation={[0, 0, 0]} />
         <ContactShadows
           position={[0, -2.2, 0]}
           opacity={0.45}

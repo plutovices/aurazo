@@ -5,7 +5,7 @@ import ThreeScene from '../ThreeScene/ThreeScene'
 
 const product = () => {
   return (
-    <section id="product-viewer">
+    <section id="product-viewer" style={{gap: '35px', display: 'grid'}}>
         <h2 className={styles.productTitle}>Take A Look</h2>
         <div className={`${styles.productContainer}  wall-unit`}>
             <div className={styles.productDescription}>
@@ -16,7 +16,8 @@ const product = () => {
                     Experience the perfect blend of style and functionality with our Aurazo Wall Unit. It offers both aesthetic appeal and practical storage solutions.
                 </p>
             </div>
-            <div className="product-display" style={{ height: '500px' }}>
+            <div className={styles.productDisplay} style={{ height: '400px' }}>
+                <p>Interactive Model</p>
                 <ThreeScene />
             </div>
         </div>
