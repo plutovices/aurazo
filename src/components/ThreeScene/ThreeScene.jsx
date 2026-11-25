@@ -4,7 +4,6 @@ import { Canvas } from '@react-three/fiber';
 import React from 'react'
 import { ContactShadows } from "@react-three/drei";
 import Aurazowallunit from '../models/Aurazowallunit';
-import StudioLights from '../StudioLights/StudioLights';
 
 const ThreeScene = () => {
   return (
