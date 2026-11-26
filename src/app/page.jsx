@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "./page.module.css";
 import Product from "../components/Product/Product"; 
+import Installation from "../components/installation/installation";
 
 export default function Home() {
   return (
@@ -45,7 +46,8 @@ export default function Home() {
       </section>
     </div>
 
-    <Product/>
+    <Product />
+    <Installation />
     </>
   );
 }
