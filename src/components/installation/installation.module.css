@@ -72,18 +72,39 @@
 
 .storyGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(280px, 0.85fr);
+  grid-template-columns: minmax(0, 1.65fr) repeat(2, minmax(0, 0.85fr));
   gap: 1rem;
 }
 
 .installCard,
-.deliveryCard {
+.deliveryCard,
+.homeCard {
   position: relative;
   min-width: 0;
   overflow: hidden;
   border: 1px solid rgb(255 255 255 / 11%);
   border-radius: 1.25rem;
   background: #111827;
+}
+
+.storyGrid:has(.deliveryCard:hover) {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.65fr) minmax(0, 0.85fr);
+}
+
+.storyGrid:has(.homeCard:hover) {
+  grid-template-columns: repeat(2, minmax(0, 0.85fr)) minmax(0, 1.65fr);
+}
+
+.storyGrid:has(.installCard:hover) {
+  grid-template-columns: minmax(0, 1.65fr) repeat(2, minmax(0, 0.85fr));
+}
+
+.storyGrid {
+  transition: grid-template-columns 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.storyCard {
+  scroll-snap-align: start;
 }
 
 .installCard {
@@ -154,6 +175,69 @@
   background: #111722;
 }
 
+.homeCard {
+  display: flex;
+  min-height: 470px;
+  align-items: end;
+  isolation: isolate;
+  background: #111722;
+}
+
+.finishedImage {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: finishedImagePulse 5s ease-in-out infinite alternate;
+}
+
+.finishedOverlay {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(4 9 18 / 8%) 15%, rgb(4 9 18 / 35%) 48%, rgb(4 9 18 / 92%) 100%);
+}
+
+/* @keyframes finishedImagePulse {
+  from { transform: scale(0.94); }
+  to { transform: scale(1.08); }
+} */
+
+.homeCardGlow {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse at 80% 18%, rgb(75 202 190 / 24%), transparent 58%);
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.homeCard:hover .homeCardGlow {
+  transform: scale(1.2);
+}
+
+.homeCardCopy {
+  position: relative;
+  z-index: 1;
+  padding: 1.5rem;
+}
+
+.homeCardCopy h3 {
+  margin: 0.65rem 0 0.6rem;
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+}
+
+.homeCardCopy p {
+  margin: 0;
+  color: #d0d5de;
+  font-size: 0.84rem;
+  line-height: 1.7;
+}
+
 .deliveryImageWrap {
   position: relative;
   min-height: 260px;
@@ -187,6 +271,10 @@
   backdrop-filter: blur(10px);
 }
 
+.carouselDots {
+  display: none;
+}
+
 @media (max-width: 760px) {
   .section {
     padding: 4.5rem 5%;
@@ -211,26 +299,77 @@
   }
 
   .storyGrid {
-    grid-template-columns: 1fr;
+    display: flex;
+    gap: 0.8rem;
+    margin-right: -5.5%;
+    padding-right: 5.5%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
   }
 
-  .installCard {
+  .storyGrid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .storyCard {
+    flex: 0 0 90%;
+    scroll-snap-stop: always;
+  }
+
+  .installCard,
+  .homeCard {
     min-height: 420px;
   }
 
+  .storyGrid:has(.deliveryCard:hover),
+  .storyGrid:has(.homeCard:hover),
+  .storyGrid:has(.installCard:hover) {
+    grid-template-columns: none;
+  }
+
   .deliveryCard {
-    min-height: 0;
+    min-height: 420px;
   }
 
   .deliveryImageWrap {
-    min-height: 260px;
+    min-height: 210px;
     flex: initial;
+  }
+
+  .carouselDots {
+    display: flex;
+    justify-content: center;
+    gap: 0.55rem;
+    margin: 1rem 0 0;
+  }
+
+  .carouselDot {
+    width: 0.5rem;
+    height: 0.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 35%);
+    transition: width 220ms ease, background 220ms ease;
+  }
+
+  .activeDot {
+    width: 1.35rem;
+    background: #72d6d0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .installImage,
-  .deliveryImage {
+  .deliveryImage,
+  .homeCardGlow,
+  .storyGrid {
     transition: none;
+  }
+
+  .finishedImage {
+    animation: none;
   }
 }

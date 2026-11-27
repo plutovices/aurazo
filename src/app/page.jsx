@@ -3,6 +3,7 @@ import Link from "next/link";
 import styles from "./page.module.css";
 import Product from "../components/Product/Product"; 
 import Installation from "../components/installation/installation";
+import Testimonials from "../components/testimonials/Testimonials";
 
 export default function Home() {
   return (
@@ -48,6 +49,7 @@ export default function Home() {
 
     <Product />
     <Installation />
+    <Testimonials />
     </>
   );
 }
