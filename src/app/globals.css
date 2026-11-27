@@ -22,7 +22,7 @@
 
 body {
   min-height: 100svh;
-  background-color:  #080b14;
+  background-color: #f7f8fb;
   background-repeat: no-repeat;
   /* fixed keeps the gradient continuous behind the navbar and the page */
   /* background-attachment: fixed;
@@ -93,6 +93,26 @@ body {
   box-sizing: border-box;
   padding: 0;
   margin: 0;
+}
+
+[data-scroll-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 650ms ease, transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--scroll-reveal-delay, 0ms);
+}
+
+[data-scroll-reveal][data-scroll-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-scroll-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 a {

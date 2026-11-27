@@ -132,3 +132,120 @@
   transform: scale(1.05);
   background-color: var(--foreground);
 }
+
+.menuToggle,
+.mobileMenu {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .navbar {
+    position: sticky;
+    padding: 0.75rem 5%;
+  }
+
+  .navbar > a:first-child img {
+    width: 70px;
+    height: auto;
+  }
+
+  .links,
+  .navbar > .contactButton {
+    display: none;
+  }
+
+  .menuToggle {
+    display: flex;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 0;
+    border: 1px solid rgb(255 255 255 / 24%);
+    border-radius: 0.8rem;
+    background: rgb(8 11 20 / 88%);
+    cursor: pointer;
+  }
+
+  .menuToggle span {
+    width: 1.15rem;
+    height: 2px;
+    border-radius: 2px;
+    background: #fff;
+    transition: transform 180ms ease, opacity 180ms ease;
+  }
+
+  .menuToggle span:first-child.toggleLineOpen {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menuToggle span:nth-child(2).toggleLineOpen {
+    opacity: 0;
+  }
+
+  .menuToggle span:last-child.toggleLineOpen {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .menuToggle:focus-visible,
+  .mobileMenu a:focus-visible {
+    outline: 2px solid #7ea8ff;
+    outline-offset: 3px;
+  }
+
+  .mobileMenu {
+    position: absolute;
+    top: calc(100% - 1px);
+    right: 4%;
+    left: 4%;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.75rem;
+    border: 1px solid rgb(255 255 255 / 14%);
+    border-radius: 1rem;
+    background: #080b14;
+    box-shadow: 0 18px 40px rgb(0 0 0 / 25%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+  }
+
+  .mobileMenuOpen {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .mobileMenu a {
+    display: block;
+    padding: 0.9rem 1rem;
+    border-radius: 0.65rem;
+    color: #fff;
+    font-size: 1rem;
+    text-decoration: none;
+  }
+
+  .mobileMenu a:hover {
+    background: rgb(255 255 255 / 8%);
+  }
+
+  .mobileMenu .mobileContactButton {
+    margin-top: 0.4rem;
+    background: linear-gradient(135deg, var(--blue-bright), var(--violet));
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menuToggle span,
+  .mobileMenu {
+    transition: none;
+  }
+}

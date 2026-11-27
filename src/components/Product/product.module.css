@@ -38,6 +38,19 @@
   padding: 0 max(0px, calc((100% - 1250px) / 2));
 }
 
+.buyButton{
+  justify-content: center;
+    color: #fff;
+    background: linear-gradient(135deg, var(--blue-bright), var(--violet));
+    width: 110px;
+    align-items: center;
+    display: flex;
+    border-radius: 19px;
+    text-align: center;
+    height: 45px;
+    box-shadow: 0 10px 30px -8px #317feb99;
+}
+
 .productDescription {
   display: flex;
   flex-direction: column;

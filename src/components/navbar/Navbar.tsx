@@ -32,6 +32,7 @@ const Navbar = () => {
 
 // Inside Navbar component:
 const [scrolled, setScrolled] = useState(false);
+const [menuOpen, setMenuOpen] = useState(false);
 
 useEffect(() => {
   const handleScroll = () => {
@@ -42,6 +43,15 @@ useEffect(() => {
 
   return () => window.removeEventListener('scroll', handleScroll);
 }, []);
+
+useEffect(() => {
+  if (!menuOpen) return;
+  const closeOnEscape = (event: KeyboardEvent) => {
+    if (event.key === 'Escape') setMenuOpen(false);
+  };
+  window.addEventListener('keydown', closeOnEscape);
+  return () => window.removeEventListener('keydown', closeOnEscape);
+}, [menuOpen]);
 
   return (
     <div className={`${styles.navbar} ${scrolled ? styles.scrolled : ''}`}>
@@ -54,6 +64,19 @@ useEffect(() => {
           height={20}
         />
       </Link>
+
+      <button
+        type="button"
+        className={styles.menuToggle}
+        aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+        aria-expanded={menuOpen}
+        aria-controls="mobile-navigation"
+        onClick={() => setMenuOpen((open) => !open)}
+      >
+        <span className={menuOpen ? styles.toggleLineOpen : ''} />
+        <span className={menuOpen ? styles.toggleLineOpen : ''} />
+        <span className={menuOpen ? styles.toggleLineOpen : ''} />
+      </button>
 
       <div className={styles.links}>
         {links.map((link) => (
@@ -70,6 +93,23 @@ useEffect(() => {
       >
         Contact Us
       </Link>
+
+      <nav
+        id="mobile-navigation"
+        className={`${styles.mobileMenu} ${menuOpen ? styles.mobileMenuOpen : ''}`}
+        aria-label="Mobile navigation"
+        aria-hidden={!menuOpen}
+        inert={!menuOpen}
+      >
+        {links.map((link) => (
+          <Link key={link.id} href={link.url} onClick={() => setMenuOpen(false)}>
+            {link.label}
+          </Link>
+        ))}
+        <Link href="/contact" className={styles.mobileContactButton} onClick={() => setMenuOpen(false)}>
+          Contact Us
+        </Link>
+      </nav>
 
     </div>
   );

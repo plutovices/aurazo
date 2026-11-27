@@ -50,6 +50,11 @@ export default function Product() {
                 <div className={styles.productDescription}>
                   <h3>{product.name}</h3>
                   <p>{product.description}</p>
+                  <div className={styles.buyButton}>
+                    <a href="https://wa.me/2347036082407"  aria-label={`Buy ${product.name} on WhatsApp`}>
+                      Buy Now
+                    </a>
+                  </div>
                 </div>
 
                 <div className={styles.productDisplay}>

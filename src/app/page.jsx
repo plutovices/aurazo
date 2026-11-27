@@ -4,6 +4,7 @@ import styles from "./page.module.css";
 import Product from "../components/Product/Product"; 
 import Installation from "../components/installation/installation";
 import Testimonials from "../components/testimonials/Testimonials";
+import { Applications, MissionVision } from "../components/company/CompanySections";
 
 export default function Home() {
   return (
@@ -48,8 +49,10 @@ export default function Home() {
     </div>
 
     <Product />
+    <div id="applications"><Applications /></div>
     <Installation />
     <Testimonials />
+    <div id="vision"><MissionVision /></div>
     </>
   );
 }

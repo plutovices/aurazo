@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import styles from "./testimonials.module.css";
 
 const reviews = [
@@ -36,10 +39,30 @@ const reviews = [
 ];
 
 export default function Testimonials() {
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const items = section.querySelectorAll("[data-reveal]");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.dataset.visible = "true";
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16, rootMargin: "0px 0px -36px 0px" });
+
+    items.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className={styles.section} aria-labelledby="testimonials-title">
+    <section ref={sectionRef} className={styles.section} aria-labelledby="testimonials-title">
       <div className={styles.inner}>
-        <div className={styles.intro}>
+        <div className={styles.intro} data-reveal>
           <p className={styles.eyebrow}>POWERED BY THE PEOPLE</p>
           <h2 id="testimonials-title">Why Aurazo ?</h2>
           <p className={styles.description}>
@@ -48,8 +71,8 @@ export default function Testimonials() {
         </div>
 
         <div className={styles.reviewGrid}>
-          {reviews.map((review) => (
-            <article className={styles.reviewCard} key={review.name}>
+          {reviews.map((review, index) => (
+            <article className={styles.reviewCard} data-reveal style={{ "--reveal-delay": `${index * 110}ms` }} key={review.name}>
               <div className={styles.customer}>
                 <div className={styles.avatar} aria-hidden="true">
                   <svg viewBox="0 0 64 64" role="presentation">
