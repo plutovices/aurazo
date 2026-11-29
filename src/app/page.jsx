@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "./page.module.css";
 import Product from "../components/Product/Product"; 
+import ProductHighlights from "../components/ProductHighlights/ProductHighlights";
 import Installation from "../components/installation/installation";
 import Testimonials from "../components/testimonials/Testimonials";
 import { Applications, MissionVision } from "../components/company/CompanySections";
@@ -49,6 +50,7 @@ export default function Home() {
     </div>
 
     <Product />
+    <ProductHighlights />
     <div id="applications"><Applications /></div>
     <Installation />
     <Testimonials />

@@ -13,8 +13,8 @@ const links = [
   },
   {
     id: 2,
-    url: '/company',
-    label: 'Company'
+    url: '/products',
+    label: 'Products'
   },
   {
     id: 3,
@@ -61,7 +61,7 @@ useEffect(() => {
           src="/white-logo.png"
           alt="Aurazo Logo"
           width={70}
-          height={20}
+          height={21}
         />
       </Link>
 
