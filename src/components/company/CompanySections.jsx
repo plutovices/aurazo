@@ -20,12 +20,13 @@ export function Applications() {
           <p>AURAZØ energy solutions serve a broad range of customers and applications, starting with the moments and essentials that make a house feel like home.</p>
         </div>
         <div className={styles.applicationList}>
-          <h3>Residential applications</h3>
+          
+          {/* <h3>Residential applications</h3>
           <ul>
             {applications.map((application, index) => (
               <li key={application}><span>0{index + 1}</span>{application}</li>
             ))}
-          </ul>
+          </ul> */}
         </div>
       </div>
     </section>
