@@ -10,11 +10,8 @@
   grid-template-columns: minmax(0, 1fr) minmax(300px, 0.8fr);
   align-items: center;
   gap: clamp(2.5rem, 9vw, 8rem);
-  align-items: center;
   width: min(100%, 1200px);
-  height: 450px;
   margin: 0 auto;
-  box-sizing:  border-box;
 }
 
 .eyebrow {
@@ -41,37 +38,122 @@
   line-height: 1.8;
 }
 
-.applicationList h3 {
-  margin: 0 0 1rem;
-  font-size: 1.05rem;
-}
 .applicationList {
+  position: relative;
   width: 100%;
-  height:100%;
-  background-color: white;
-  border-radius: 15px;
+  min-height: 460px;
+  aspect-ratio: 1 / 0.92;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 22px;
+  background: #151b2c;
+  box-shadow: 0 28px 80px rgb(0 0 0 / 35%);
+  cursor: grab;
+  touch-action: pan-y;
 }
 
-.applicationList ul {
-  padding: 0;
-  margin: 0;
-  list-style: none;
+.applicationList:active {
+  cursor: grabbing;
 }
 
-.applicationList li {
-  display: flex;
-  gap: 1rem;
-  align-items: baseline;
-  padding: 1rem 0;
-  border-top: 1px solid rgb(255 255 255 / 14%);
-  color: #d6deea;
-  line-height: 1.6;
+.applicationImage {
+  z-index: 0;
+  object-fit: cover;
+  object-position: center;
+  animation: applicationImageIn 500ms ease both;
 }
 
-.applicationList li span {
-  color: #b9a9e6;
+.applicationGradient {
+  position: absolute;
+  z-index: 1;
+  inset: 20% 0 0;
+  background: linear-gradient(180deg, transparent 0%, rgb(7 10 20 / 35%) 36%, rgb(7 10 20 / 96%) 100%);
+}
+
+.applicationContent {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 4.6rem;
+  left: 0;
+  padding: 1rem clamp(1.5rem, 3.5vw, 2.75rem) 0;
+  animation: applicationTextIn 450ms ease both;
+}
+
+.applicationCount {
+  display: inline-block;
+  margin-bottom: 0.8rem;
+  color: #53d9bd;
   font-size: 0.72rem;
-  letter-spacing: 0.12em;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.applicationContent h3 {
+  max-width: 520px;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.18;
+}
+
+.applicationContent p {
+  max-width: 470px;
+  margin: 0.8rem 0 0;
+  color: rgb(239 243 249 / 86%);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.applicationDots {
+  position: absolute;
+  z-index: 3;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.applicationDot,
+.applicationDotActive {
+  display: block;
+  width: 0.6rem;
+  height: 0.6rem;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 80%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 48%);
+  cursor: pointer;
+  transition: width 220ms ease, background-color 220ms ease, border-color 220ms ease;
+}
+
+.applicationDotActive {
+  width: 1.8rem;
+  border-color: #53d9bd;
+  background: #53d9bd;
+}
+
+.applicationDot:focus-visible,
+.applicationDotActive:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+@keyframes applicationImageIn {
+  from { opacity: 0.45; transform: scale(1.025); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes applicationTextIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .purpose {
@@ -117,6 +199,11 @@
     gap: 2.5rem;
   }
 
+  .applicationList {
+    min-height: 400px;
+    aspect-ratio: 1 / 1.02;
+  }
+
   .purpose {
     grid-template-columns: 1fr;
     gap: 2.5rem;
@@ -127,5 +214,17 @@
   .purposeItem:last-child {
     padding: 0;
     border: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .applicationImage,
+  .applicationContent {
+    animation: none;
+  }
+
+  .applicationDot,
+  .applicationDotActive {
+    transition: none;
   }
 }
