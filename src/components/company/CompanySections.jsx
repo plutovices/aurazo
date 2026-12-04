@@ -68,7 +68,7 @@ export function Applications() {
         <div className={styles.applicationsIntro}>
           <p className={styles.eyebrow}>POWER FOR EVERYDAY LIVING</p>
           <h2 id="applications-title">Energy that fits your home.</h2>
-          <p>AURAZØ energy solutions serve a broad range of customers and applications, starting with the moments and essentials that make a house feel like home.</p>
+          <p>Aurazo energy solutions serve a broad range of customers and applications, starting with the moments and essentials that make a house feel like home.</p>
         </div>
         <div
           className={styles.applicationList}

@@ -1,334 +1,468 @@
-
-/* =========================================
-   1. PAGE VARIABLES & GENERAL LAYOUT
-========================================= */
-/* =========================================
-   1. TOKENS (light by default, dark below)
-========================================= */
-
 .container {
-  --ink: #0e1a3b;
-  --ink-soft: #4a5578;
-
-  --blue: #0f60d6;
+  --ink: #f3f5ff;
+  --muted: #a8b0c8;
   --blue-bright: #317feb;
   --violet: #5b4bff;
 
-  --title-from: #0e1a3b;
-  --title-to: #0f60d6;
-
-  --glass: rgba(255, 255, 255, 0.6);
-  --glass-border: rgba(15, 96, 214, 0.18);
-  --glass-hover: rgba(255, 255, 255, 0.9);
-
-  --glow: rgba(49, 127, 235, 0.45);
-  --image-shadow: rgba(15, 40, 120, 0.28);
-
-  /* bubble gradient stops: highlight -> body -> edge */
-  --bubble-a: rgba(255, 255, 255, 0.95);
-  --bubble-b: rgba(226, 212, 255, 0.85);
-  --bubble-c: rgba(49, 127, 235, 0.5);
-
-  min-height: 100svh;
+  min-height: calc(100svh - 65px);
   display: flex;
   flex-direction: column;
-
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
   color: var(--ink);
+  background: #080b16;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
-
-@media (prefers-color-scheme: dark) {
-  .container {
-    --ink: #f3f1ff;
-    --ink-soft: #a7aecb;
-
-    --title-from: #ffffff;
-    --title-to: #b9c4ff;
-
-    --glass: rgba(255, 255, 255, 0.06);
-    --glass-border: rgba(255, 255, 255, 0.14);
-    --glass-hover: rgba(255, 255, 255, 0.12);
-
-    --glow: rgba(80, 120, 255, 0.5);
-    --image-shadow: rgba(0, 0, 0, 0.55);
-
-    --bubble-a: rgba(255, 255, 255, 0.55);
-    --bubble-b: rgba(150, 130, 255, 0.45);
-    --bubble-c: rgba(49, 127, 235, 0.35);
-  }
-}
-
-
-/* =========================================
-   2. HERO LAYOUT
-========================================= */
 
 .hero {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-
-  flex: 1;
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  flex: 1;
+  min-height: 690px;
+  overflow: hidden;
+  align-items: stretch;
+  padding: 2.5rem clamp(1.25rem, 6vw, 6rem) 3.5rem;
+  background:
+    radial-gradient(ellipse at 72% 48%, rgb(41 67 159 / 16%), transparent 35rem),
+    linear-gradient(135deg, #080b16 0%, #0a0d1b 54%, #0b1021 100%);
+}
 
-  /* top padding leaves room for your navbar */
-  padding: clamp(70px, 14vh, 160px) 24px 0;
-  gap: clamp(43 px, 6vh, 72px);
+.hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: linear-gradient(rgb(255 255 255 / 2.5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 2.5%) 1px, transparent 1px);
+  background-size: 72px 72px;
+  content: "";
+  mask-image: linear-gradient(90deg, transparent 4%, #000 55%, #000 100%);
+  opacity: 0.38;
+}
+
+.heroGlow {
+  position: absolute;
+  z-index: -1;
+  top: 5%;
+  right: -18rem;
+  width: min(70vw, 850px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(77 83 255 / 20%), rgb(39 126 235 / 9%) 38%, transparent 69%);
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.heroGrid {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(136 157 216 / 28%), transparent);
+}
+
+.heroInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(360px, 0.98fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5.5rem);
+  width: min(100%, 1320px);
+  margin: 0 auto;
 }
 
 .heroContent {
   position: relative;
   z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
-  max-width: 760px;
-  text-align: center;
+  max-width: 680px;
+  padding: 2rem 0;
 }
 
+.heroEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 1.5rem;
+  color: #bcc7e4;
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+}
 
-/* =========================================
-   3. TYPOGRAPHY
-========================================= */
+.statusDot {
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 50%;
+  background: #55d5bd;
+  box-shadow: 0 0 16px rgb(85 213 189 / 75%);
+}
 
 .heroTitle {
-  font-size: clamp(2.6rem, 7vw, 5.2rem);
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  margin: 0;
+  color: #f6f7ff;
+  font-size: clamp(3.4rem, 7.2vw, 6.8rem);
+  font-weight: 650;
+  letter-spacing: -0.075em;
+  line-height: 0.98;
   text-wrap: balance;
-  background: linear-gradient(180deg, var(--title-from) 20%, var(--title-to) 100%);
+}
+
+.heroTitle span {
+  color: transparent;
+  background: linear-gradient(100deg, #91b8ff 5%, #7e85ff 58%, #b3a7ff 100%);
   -webkit-background-clip: text;
   background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
 }
 
 .heroDescription {
-  max-width: 520px;
-  font-size: clamp(1rem, 1.6vw, 1.2rem);
-  line-height: 1.6;
-  color: var(--ink-soft);
-  text-wrap: balance;
+  max-width: 510px;
+  margin: 1.5rem 0 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  line-height: 1.8;
+  text-wrap: pretty;
 }
-
-
-/* =========================================
-   4. CALL TO ACTION BUTTONS
-========================================= */
 
 .ctas {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 8px;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 2rem;
 }
 
 .primary,
 .secondary {
   display: inline-flex;
+  min-height: 3.25rem;
   align-items: center;
   justify-content: center;
-
-  height: 48px;
-  padding: 0 24px;
+  gap: 0.65rem;
+  padding: 0.85rem 1.35rem;
+  border: 1px solid transparent;
   border-radius: 999px;
-
-  font-size: 0.95rem;
-  font-weight: 500;
+  font-size: 0.9rem;
+  font-weight: 600;
   text-decoration: none;
-
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    background 0.2s ease;
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease, border-color 180ms ease;
 }
 
 .primary {
   color: #fff;
-  background: linear-gradient(135deg, var(--blue-bright), var(--violet));
-  box-shadow: 0 10px 30px -8px rgba(49, 127, 235, 0.6);
+  background: linear-gradient(120deg, var(--blue-bright), var(--violet));
+  box-shadow: 0 12px 34px -12px rgb(76 91 255 / 75%);
+}
+
+.primary span {
+  font-size: 1.1rem;
+  line-height: 1;
 }
 
 .secondary {
-  color: var(--ink);
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  color: #e6e9f4;
+  border-color: rgb(255 255 255 / 16%);
+  background: rgb(255 255 255 / 4%);
+  backdrop-filter: blur(12px);
+}
+
+.primary:hover,
+.secondary:hover {
+  transform: translateY(-2px);
+}
+
+.primary:hover {
+  box-shadow: 0 17px 42px -12px rgb(76 91 255 / 90%);
+}
+
+.secondary:hover {
+  border-color: rgb(255 255 255 / 30%);
+  background: rgb(255 255 255 / 8%);
 }
 
 .primary:focus-visible,
 .secondary:focus-visible {
-  outline: 2px solid var(--blue-bright);
-  outline-offset: 3px;
+  outline: 2px solid #8eb6ff;
+  outline-offset: 4px;
 }
 
-/* hover only on devices that actually hover */
-@media (hover: hover) and (pointer: fine) {
-  .primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 16px 36px -8px rgba(49, 127, 235, 0.75);
-  }
-
-  .secondary:hover {
-    background: var(--glass-hover);
-    transform: translateY(-2px);
-  }
+.heroFootnote {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: clamp(2rem, 5vh, 3.5rem);
+  color: #8490ac;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
 }
 
+.footnoteLine {
+  width: 2.3rem;
+  height: 1px;
+  background: linear-gradient(90deg, #55d5bd, transparent);
+}
 
-/* =========================================
-   5. HERO IMAGE (pinned bottom, cropped ~92%)
-========================================= */
+.heroVisual {
+  position: relative;
+  display: grid;
+  min-height: min(68vh, 690px);
+  place-items: center;
+  isolation: isolate;
+}
+
+.visualRing {
+  position: absolute;
+  z-index: -1;
+  width: min(38vw, 540px);
+  aspect-ratio: 1;
+  border: 1px solid rgb(156 172 255 / 12%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 42px rgb(119 137 255 / 2.2%), 0 0 0 90px rgb(119 137 255 / 1.6%), inset 0 0 75px rgb(69 91 211 / 8%);
+}
+
+.visualGlow {
+  position: absolute;
+  z-index: -1;
+  width: 68%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(60 118 255 / 27%), rgb(88 73 255 / 13%) 43%, transparent 72%);
+  filter: blur(18px);
+}
 
 .heroImageWrap {
   position: relative;
-  z-index: 1;
-
-  /* pushes the image to the bottom of the hero */
-  margin-top: auto;
-  width: clamp(115px, 30vw, 168px);
-}
-
-/* soft glow behind the product */
-.heroImageWrap::before {
-  content: "";
-  position: absolute;
-  inset: -15% -45% -5%;
-  z-index: -1;
-
-  background: radial-gradient(closest-side, var(--glow), transparent);
-  filter: blur(30px);
-  pointer-events: none;
+  display: grid;
+  width: min(84%, 500px);
+  height: min(65vh, 620px);
+  place-items: center;
+  animation: productRise 900ms cubic-bezier(0.2, 0.75, 0.2, 1) both;
 }
 
 .heroImage {
-  position: relative;
-  overflow: hidden;
-
-  /* image is 290 x 400 -> show 92% of the height: 400 * 0.92 = 368 */
-  /* aspect-ratio: 290 / 368; */
-  scale: 0.82;
-
-  filter: drop-shadow(0 20px 40px var(--image-shadow));
-  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.heroImage img {
-  display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 35px 45px rgb(0 0 0 / 38%)) drop-shadow(0 0 45px rgb(92 121 255 / 20%));
 }
 
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(8%);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-
-/* =========================================
-   6. FLOATING BUBBLES
-========================================= */
-
-.bubbleOne,
-.bubbleTwo,
-.bubbleThree {
+.visualCaption {
   position: absolute;
-  z-index: 0;
-  border-radius: 50%;
-  pointer-events: none;
-
-  background: radial-gradient(
-    circle at 30% 25%,
-    var(--bubble-a) 0%,
-    var(--bubble-b) 32%,
-    var(--bubble-c) 100%
-  );
-
-  box-shadow:
-    inset -10px -12px 24px rgba(15, 96, 214, 0.22),
-    inset 6px 6px 16px rgba(255, 255, 255, 0.45),
-    0 18px 40px rgba(49, 127, 235, 0.2);
-
-  animation: float var(--dur) ease-in-out var(--delay) infinite alternate;
+  right: 4%;
+  bottom: 12%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 0.9rem;
+  background: rgb(15 21 42 / 74%);
+  box-shadow: 0 15px 45px rgb(0 0 0 / 25%);
+  backdrop-filter: blur(18px);
 }
 
-.bubbleOne {
-  width: clamp(72px, 9vw, 130px);
-  aspect-ratio: 1;
-  top: 16%;
-  right: 10%;
-  --float: -18px;
-  --dur: 6s;
-  --delay: 0s;
+.captionIcon {
+  display: grid;
+  width: 2.2rem;
+  height: 2.2rem;
+  place-items: center;
+  border-radius: 0.7rem;
+  color: #fff;
+  background: linear-gradient(135deg, #317feb, #5b4bff);
 }
 
-.bubbleTwo {
-  width: clamp(48px, 6vw, 84px);
-  aspect-ratio: 1;
-  top: 50%;
-  left: 7%;
-  --float: -14px;
-  --dur: 7.5s;
-  --delay: -2s;
+.visualCaption strong,
+.visualCaption small {
+  display: block;
 }
 
-.bubbleThree {
-  width: clamp(56px, 7vw, 96px);
-  aspect-ratio: 1;
-  bottom: 22%;
-  right: 18%;
-  --float: -16px;
-  --dur: 8s;
-  --delay: -4s;
+.visualCaption strong {
+  color: #f7f8ff;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
 }
 
-@keyframes float {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(0, var(--float), 0);
-  }
+.visualCaption small {
+  margin-top: 0.2rem;
+  color: #9ea8c3;
+  font-size: 0.58rem;
+  letter-spacing: 0.13em;
 }
 
+.visualIndex {
+  position: absolute;
+  top: 12%;
+  right: 4%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #8e9ab8;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+}
 
-/* =========================================
-   7. RESPONSIVE + REDUCED MOTION
-========================================= */
+.visualIndex span {
+  width: 2.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, #6f85ff, transparent);
+}
 
-@media (max-width: 600px) {
+@keyframes productRise {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (min-height: 850px) and (min-width: 900px) {
   .hero {
-    padding-top: 88px;
+    min-height: calc(100svh - 65px);
+    align-items: center;
   }
 
-  .bubbleTwo {
-    left: 4%;
-    top: 44%;
+  .heroInner {
+    transform: translateY(-1.25rem);
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    min-height: 0;
+    padding: 3rem clamp(1.25rem, 5vw, 3rem) 3.5rem;
   }
 
-  .bubbleThree {
-    right: 8%;
+  .heroInner {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 0.78fr);
+    gap: 1.25rem;
+  }
+
+  .heroTitle {
+    font-size: clamp(3rem, 7vw, 5rem);
+  }
+
+  .heroVisual {
+    min-height: 520px;
+  }
+
+  .heroImageWrap {
+    width: 95%;
+    height: 500px;
+  }
+
+  .visualRing {
+    width: 42vw;
+  }
+}
+
+@media (max-width: 650px) {
+  .hero {
+    min-height: calc(100svh - 65px);
+    padding: 3.25rem 1.35rem 2rem;
+  }
+
+  .heroInner {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .heroContent {
+    padding: 0.5rem 0 0;
+    text-align: center;
+  }
+
+  .heroEyebrow {
+    justify-content: center;
+    margin-bottom: 1.1rem;
+    font-size: 0.6rem;
+  }
+
+  .heroTitle {
+    font-size: clamp(3.05rem, 12vw, 4.7rem);
+  }
+
+  .heroDescription {
+    max-width: 440px;
+    margin: 1rem auto 0;
+    font-size: 0.95rem;
+  }
+
+  .ctas {
+    justify-content: center;
+    margin-top: 1.4rem;
+  }
+
+  .primary,
+  .secondary {
+    min-height: 3rem;
+    padding: 0.75rem 1.05rem;
+    font-size: 0.82rem;
+  }
+
+  .heroFootnote {
+    justify-content: center;
+    margin-top: 1.3rem;
+  }
+
+  .heroVisual {
+    min-height: 350px;
+    margin-top: -0.25rem;
+  }
+
+  .heroImageWrap {
+    width: min(70%, 300px);
+    height: 370px;
+  }
+
+  .visualRing {
+    width: min(78vw, 330px);
+  }
+
+  .visualCaption {
+    right: 2%;
+    bottom: 8%;
+    padding: 0.65rem 0.8rem;
+  }
+
+  .visualIndex {
+    top: 7%;
+    right: 2%;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .heroTitle {
+    font-size: 2.8rem;
+  }
+
+  .ctas {
+    gap: 0.55rem;
+  }
+}
+
+@media (max-height: 700px) and (min-width: 901px) {
+  .hero {
+    min-height: 620px;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .heroVisual {
+    min-height: 520px;
+  }
+
+  .heroImageWrap {
+    height: min(78vh, 520px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bubbleOne,
-  .bubbleTwo,
-  .bubbleThree,
-  .heroImage {
+  .heroImageWrap {
     animation: none;
   }
-}
 
+  .primary,
+  .secondary {
+    transition: none;
+  }
+}

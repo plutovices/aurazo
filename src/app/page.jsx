@@ -13,37 +13,54 @@ export default function Home() {
     
     <div className={`site-background ${styles.container}`}>
       <section className={styles.hero}>
-        {/* Floating bubbles (decorative) */}
-        <div className={styles.bubbleOne} aria-hidden="true" />
-        <div className={styles.bubbleTwo} aria-hidden="true" />
-        <div className={styles.bubbleThree} aria-hidden="true" />
+        <div className={styles.heroGlow} aria-hidden="true" />
+        <div className={styles.heroGrid} aria-hidden="true" />
 
-        <div className={styles.heroContent}>
-          <h1 className={styles.heroTitle}>Welcome to Aurazo</h1>
-          <p className={styles.heroDescription}> 
-            Powering Possibilities. Energizing the Future.
-          </p>
+        <div className={styles.heroInner}>
+          <div className={styles.heroContent}>
+            
+            <h1 className={styles.heroTitle}>
+              Power your home.<br />
+              <span>Own your energy.</span>
+            </h1>
+            <p className={styles.heroDescription}>
+              Meet a smarter way to keep the essentials running, with Aurazo battery and inverter solutions designed around your home.
+            </p>
 
-          <div className={styles.ctas}>
-            <Link href="#" className={styles.secondary}>
-              Purchase now
-            </Link>
-            <Link href="#" className={styles.primary}>
-              Learn more
-            </Link>
+            <div className={styles.ctas}>
+              <Link href="#product-viewer" className={styles.primary}>
+                Explore our products <span aria-hidden="true">↗</span>
+              </Link>
+              <Link href="/contact" className={styles.secondary}>
+                Talk to our team
+              </Link>
+            </div>
+
+            <div className={styles.heroFootnote}>
+              <span className={styles.footnoteLine} />
+              Reliable power, thoughtfully designed.
+            </div>
           </div>
-        </div>
 
-        {/* Product image, pinned to the bottom and cropped at ~92% of its height */}
-        <div className={styles.heroImageWrap}>
-          <div className={styles.heroImage}>
-            <Image
-              src="/white-aurazo.png"
-              alt="Aurazo product preview"
-              width={290}
-              height={400}
-              priority
-            />
+          <div className={styles.heroVisual}>
+            <div className={styles.visualRing} aria-hidden="true" />
+            <div className={styles.visualGlow} aria-hidden="true" />
+            <div className={styles.heroImageWrap}>
+              <Image
+                className={styles.heroImage}
+                src="/white-aurazo.png"
+                alt="Aurazo home battery storage system"
+                width={790}
+                height={1160}
+                priority
+                sizes="(max-width: 760px) 75vw, 42vw"
+              />
+            </div>
+            <div className={styles.visualCaption}>
+              <span className={styles.captionIcon} aria-hidden="true">✦</span>
+              <span><strong>AURAZO</strong><small>ENERGY STORAGE</small></span>
+            </div>
+            <div className={styles.visualIndex} aria-hidden="true">01 <span /> HOME ENERGY</div>
           </div>
         </div>
       </section>
