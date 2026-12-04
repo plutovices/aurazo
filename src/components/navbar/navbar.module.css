@@ -50,7 +50,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-
+  background: #0a0b1a;
   padding: 25px 30px;
   /* margin: 1rem; */
   width: 100%;
