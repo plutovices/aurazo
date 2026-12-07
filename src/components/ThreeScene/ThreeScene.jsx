@@ -1,46 +1,56 @@
-'use client'
-import { Box, OrbitControls } from '@react-three/drei'
+'use client';
+
 import { Canvas } from '@react-three/fiber';
-import React from 'react'
-import { ContactShadows } from "@react-three/drei";
+import { OrbitControls, ContactShadows } from '@react-three/drei';
 import Aurazowallunit from '../models/Aurazowallunit';
 
 const ThreeScene = () => {
   return (
-    <Canvas camera={{ position: [0, 0, 1], fov: 80, near: 0.1, far: 100 }}>
-        {/* <StudioLights />
-         */}
+    <Canvas
+      camera={{
+        position: [0, 0, 1],
+        fov: 80,
+        near: 0.1,
+        far: 100
+      }}
+    >
+      <ambientLight intensity={1.2} />
 
-         <ambientLight intensity={1.2} />
+      <hemisphereLight
+        skyColor="#ffffff"
+        groundColor="#34344f"
+        intensity={1.5}
+      />
 
-  <hemisphereLight
-    skyColor="#ffffff"
-    groundColor="#34344f"
-    intensity={1.5}
-  />
+      <directionalLight position={[5, 8, 6]} intensity={3} />
 
-  <directionalLight position={[5, 8, 6]} intensity={3} />
+      <directionalLight
+        position={[-6, 2, -4]}
+        intensity={2}
+        color="#829cff"
+      />
 
-  <directionalLight
-    position={[-6, 2, -4]}
-    intensity={2}
-    color="#829cff"
-  />
+      <pointLight position={[0, 2, 8]} intensity={2} />
 
-  <pointLight position={[0, 2, 8]} intensity={2} />
-        <Aurazowallunit scale={0.15} position={[0,0, 0]} rotation={[0, 0, 0]} />
-        <ContactShadows
-          position={[0, -2.2, 0]}
-          opacity={0.45}
-          scale={12}
-          blur={2.7}
-          far={4}
-          resolution={1024}
-          color="#000000"
-        />
-        <OrbitControls enableZoom={false}/> 
+      <Aurazowallunit
+        scale={0.15}
+        position={[0, 0, 0]}
+        rotation={[0, 0, 0]}
+      />
+
+      <ContactShadows
+        position={[0, -2.2, 0]}
+        opacity={0.45}
+        scale={12}
+        blur={2.7}
+        far={4}
+        resolution={1024}
+        color="#000000"
+      />
+
+      <OrbitControls enableZoom={false} />
     </Canvas>
-  )
-}
+  );
+};
 
 export default ThreeScene;

@@ -23,11 +23,11 @@ export default function ProductSpecifications() {
           <div className={styles.panelHeader}><span>01</span><h3>System overview</h3></div>
           <dl>{details.map((item) => <div className={styles.specRow} key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl>
         </div>
-        <div className={styles.specPanel}>
+        {/* <div className={styles.specPanel}>
           <div className={styles.panelHeader}><span>02</span><h3>Built around your home</h3></div>
           <ul className={styles.inclusionList}>{inclusions.map((item) => <li key={item}><span aria-hidden="true">↗</span>{item}</li>)}</ul>
           <p className={styles.specNote}>The right setup depends on your home. Our team can help you find the best fit.</p>
-        </div>
+        </div> */}
       </div>
     </section>
   );

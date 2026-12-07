@@ -1,9 +1,9 @@
-
 'use client';
 import Link from 'next/link';
 import React, { useEffect, useState } from 'react';
 import styles from './navbar.module.css';
 import Image from 'next/image';
+import { usePathname } from "next/navigation";
 
 const links = [
   {
@@ -29,6 +29,12 @@ const links = [
 ];
 
 const Navbar = () => {
+    const pathname = usePathname();
+
+    // const isLightPage =
+    // pathname === "/products" ||
+    // pathname.startsWith("/products/") ||
+    // pathname === "/contact";
 
 // Inside Navbar component:
 const [scrolled, setScrolled] = useState(false);
@@ -54,14 +60,16 @@ useEffect(() => {
 }, [menuOpen]);
 
   return (
-    <div className={`${styles.navbar} ${scrolled ? styles.scrolled : ''}`}>
+    <div className={`${styles.navbar} ${pathname === '/products' ? styles.detached : ''} ${scrolled ? styles.scrolled : ''
+      }`}>
 
       <Link href="/" aria-label="Aurazo Home">
         <Image
-          src="/white-logo.png"
+          src={pathname === '/products' || pathname.startsWith('/products/') ? '/aurazo-wordmark.png' : '/white-logo.png'}
           alt="Aurazo Logo"
-          width={70}
-          height={21}
+          width={pathname === '/products' || pathname.startsWith('/products/') ? 170 : 70}
+          height={pathname === '/products' || pathname.startsWith('/products/') ? 55 : 21}
+          className={pathname === '/products' || pathname.startsWith('/products/') ? styles.productLogo : undefined}
         />
       </Link>
 

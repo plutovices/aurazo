@@ -6,6 +6,9 @@
   background:
     radial-gradient(ellipse at 90% 8%, rgb(35 92 125 / 18%), transparent 34rem),
     #080b16;
+
+  border-bottom-left-radius: 55px;
+  border-bottom-right-radius: 55px;
 }
 
 .inner {
