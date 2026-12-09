@@ -1,5 +1,14 @@
 .page { --blue: #0f60d6; --ink: #182333; --muted: #667184; --line: #e3e8ef; background: #f7f8fa; color: var(--ink); font-family: "Manrope", sans-serif; }
 .catalog, .specifications { width: min(100% - 3rem, 1220px); margin: 0 auto; }
+.catalog { animation: productSectionEnter 700ms cubic-bezier(.2,.7,.25,1) both; }
+.sectionHeading { animation: productSectionEnter 650ms cubic-bezier(.2,.7,.25,1) 90ms both; }
+.carousel { animation: productSectionEnter 750ms cubic-bezier(.2,.7,.25,1) 180ms both; }
+.highlight { animation: productCardEnter 650ms ease both; }
+.highlight:nth-child(2) { animation-delay: 260ms; }
+.highlight:nth-child(3) { animation-delay: 340ms; }
+.specifications { animation: productSectionEnter 750ms cubic-bezier(.2,.7,.25,1) 260ms both; }
+@keyframes productSectionEnter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes productCardEnter { from { opacity: 0; } to { opacity: 1; } }
 .catalog { padding: clamp(4rem, 8vw, 7.5rem) 0 5rem; }
 .sectionHeading { max-width: 680px; margin: 0 auto 3rem; text-align: center; }
 .eyebrow { display: inline-flex; align-items: center; gap: .55rem; color: #667184; font-size: .69rem; font-weight: 700; letter-spacing: .16em; }
@@ -61,3 +70,4 @@
 .specNote { padding-top: .9rem; margin: 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .75rem; line-height: 1.7; }
 @media (max-width: 760px) { .catalog, .specifications { width: min(100% - 2rem, 600px); } .catalog { padding-top: 3.5rem; } .sectionHeading { margin-bottom: 2rem; } .productCard { grid-template-columns: 1fr; } .productCopy { padding: 2rem; } .productVisual { min-height: 350px; } .productVisual img { height: 330px; } .carouselArrow { top: auto; bottom: 1rem; width: 2.75rem; height: 2.75rem; transform: none; } .carouselArrow:hover { transform: scale(1.06); } .previousArrow { left: .75rem; } .nextArrow { right: .75rem; } .carouselDots { padding-top: 1rem; } .highlightGrid { grid-template-columns: 1fr; } .highlight { min-height: 205px; padding: 1.25rem 1.4rem; } .highlightImage { right: -.4rem; bottom: -7rem; width: min(48%, 190px); } .highlight:hover .highlightCopy, .highlight:focus-within .highlightCopy { max-width: 72%; } .specifications { grid-template-columns: 1fr; gap: 2rem; padding: 3.5rem 0 5rem; } }
 @media (max-width: 440px) { .specPanel { padding: 1.1rem; } .inclusionList { grid-template-columns: 1fr; } .specRow { font-size: .72rem; } }
+@media (prefers-reduced-motion: reduce) { .catalog, .sectionHeading, .carousel, .highlight, .specifications { animation: none; opacity: 1; transform: none; } }

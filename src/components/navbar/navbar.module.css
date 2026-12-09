@@ -23,7 +23,9 @@
   isolation: isolate;
 }
 
-.productLogo { width: 145px; height: auto; object-fit: contain; }
+.productLogo { width: 100px; height: 35px; object-fit: contain; }
+.detached .links { color: #1a074d; }
+.detached .links a { color: inherit; }
 
 .lightNavbar {
   width: calc(100% - 2rem);
@@ -126,8 +128,17 @@
   border: 1px solid rgba(74, 73, 73, 0.768);
 }
 
-.detached { width: calc(100% - 2rem); max-width: 1600px; margin: 1rem auto 0; top: 1rem; border-radius: 25px; }
-.detached.scrolled { border-radius: 25px; }
+.detached { 
+  width: calc(100% - 2rem); max-width: 1600px; margin: 1rem auto 0; top: 1rem; border-radius: 25px;
+  border: 1px solid #bbb; 
+  background: white;
+ }
+.productRoute .links,
+.productRoute .links a { color: #1a074d; }
+.detached:not(.productRoute) .links,
+.detached:not(.productRoute) .links a { color: #182333; }
+.detached:not(.productRoute) > a:first-child img { filter: brightness(.12); }
+.detached.scrolled { border-radius: 35px; }
 
 .scrolled::before {
   content: "";
@@ -211,7 +222,12 @@
     height: auto;
   }
 
-  .navbar > a:first-child img.productLogo { width: 132px; }
+  .navbar > a:first-child img.productLogo { width: 100px; height: 35px; }
+
+  .detached:not(.productRoute) .menuToggle { border-color: #d9dee7; background: #fff; }
+  .detached:not(.productRoute) .menuToggle span { background: #263244; }
+  .detached:not(.productRoute) .mobileMenu { border-color: #e1e6ee; background: #fff; }
+  .detached:not(.productRoute) .mobileMenu a { color: #263244; }
 
   .links,
   .navbar > .contactButton {

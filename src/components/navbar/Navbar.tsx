@@ -30,6 +30,8 @@ const links = [
 
 const Navbar = () => {
     const pathname = usePathname();
+    const isProductRoute = pathname === '/products' || pathname.startsWith('/products/');
+    const isDetachedRoute = isProductRoute || pathname === '/about' || pathname.startsWith('/about/');
 
     // const isLightPage =
     // pathname === "/products" ||
@@ -60,16 +62,16 @@ useEffect(() => {
 }, [menuOpen]);
 
   return (
-    <div className={`${styles.navbar} ${pathname === '/products' ? styles.detached : ''} ${scrolled ? styles.scrolled : ''
+    <div className={`${styles.navbar} ${isDetachedRoute ? styles.detached : ''} ${isProductRoute ? styles.productRoute : ''} ${scrolled ? styles.scrolled : ''
       }`}>
 
       <Link href="/" aria-label="Aurazo Home">
         <Image
-          src={pathname === '/products' || pathname.startsWith('/products/') ? '/aurazo-wordmark.png' : '/white-logo.png'}
+          src={isProductRoute ? '/aurazo-wordmark.png' : '/white-logo.png'}
           alt="Aurazo Logo"
-          width={pathname === '/products' || pathname.startsWith('/products/') ? 170 : 70}
-          height={pathname === '/products' || pathname.startsWith('/products/') ? 55 : 21}
-          className={pathname === '/products' || pathname.startsWith('/products/') ? styles.productLogo : undefined}
+          width={isProductRoute ? 100 : 70}
+          height={isProductRoute ? 35 : 21}
+          className={isProductRoute ? styles.productLogo : undefined}
         />
       </Link>
 
