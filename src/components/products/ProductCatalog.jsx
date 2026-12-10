@@ -26,7 +26,7 @@ export default function ProductCatalog() {
     <section className={styles.catalog} aria-labelledby="catalog-title">
       <div className={styles.sectionHeading}>
         <span className={styles.eyebrow}><span /> THE AURAZO RANGE</span>
-        <h2 id="catalog-title">Power, thoughtfully <span>designed.</span></h2>
+        <h2 id="catalog-title">Designed for Better <span>Energy.</span></h2>
         <p>Explore energy solutions made to keep your home running with confidence.</p>
       </div>
 

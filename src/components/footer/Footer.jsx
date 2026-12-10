@@ -5,7 +5,7 @@ import Link from "next/link";
 import styles from "./footer.module.css";
 
 const navigation = [
-  { title: "Explore", links: [{ label: "Products", href: "/product" }, { label: "Services", href: "/services" }, { label: "Applications", href: "/#applications" }] },
+  { title: "Explore", links: [{ label: "Products", href: "/products" }, { label: "Services", href: "/contact#enquiry" }, { label: "Applications", href: "/#applications" }] },
   { title: "Company", links: [{ label: "About Aurazo", href: "/about" }, { label: "Our vision", href: "/#vision" }, { label: "Contact", href: "tel:+2347036082407" }] },
 ];
 

@@ -169,6 +169,44 @@
   transform: scale(1.1);
 }
 
+.serviceMenu { position: relative; }
+.serviceToggle,
+.mobileServiceToggle {
+  border: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+.serviceToggle { display: inline-flex; align-items: center; gap: .35rem; transition: transform .3s ease-in-out; }
+.serviceToggle:hover { transform: scale(1.06); }
+.serviceToggle span,
+.mobileServiceToggle span { display: inline-block; transition: transform 180ms ease; }
+.serviceToggle[aria-expanded="true"] span,
+.mobileServiceToggle[aria-expanded="true"] span { transform: rotate(180deg); }
+.serviceDropdown {
+  position: absolute;
+  top: calc(100% + 1rem);
+  left: 50%;
+  z-index: 1002;
+  display: grid;
+  min-width: 220px;
+  gap: .25rem;
+  padding: .5rem;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: .9rem;
+  background: #080b14;
+  box-shadow: 0 16px 36px rgb(0 0 0 / 24%);
+  transform: translateX(-50%);
+}
+.serviceDropdown a { padding: .75rem .85rem; border-radius: .55rem; color: white; white-space: nowrap; }
+.serviceDropdown a:hover { background: rgb(255 255 255 / 9%); transform: none; }
+.serviceToggle:focus-visible,
+.mobileServiceToggle:focus-visible,
+.serviceDropdown a:focus-visible { outline: 2px solid #7ea8ff; outline-offset: 3px; }
+.mobileServiceToggle,
+.mobileServiceLinks { display: none; }
+
 /* CONTACT BUTTON */
 .contactButton {
   cursor: pointer;
@@ -228,6 +266,9 @@
   .detached:not(.productRoute) .menuToggle span { background: #263244; }
   .detached:not(.productRoute) .mobileMenu { border-color: #e1e6ee; background: #fff; }
   .detached:not(.productRoute) .mobileMenu a { color: #263244; }
+  .detached:not(.productRoute) .mobileServiceToggle { color: #263244; }
+  .detached:not(.productRoute) .mobileServiceToggle:hover,
+  .detached:not(.productRoute) .mobileServiceLinks a:hover { background: rgb(24 35 51 / 6%); }
 
   .links,
   .navbar > .contactButton {
@@ -274,6 +315,22 @@
     outline: 2px solid #7ea8ff;
     outline-offset: 3px;
   }
+
+  .mobileServiceToggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border-radius: 0.65rem;
+    color: #fff;
+    font-size: 1rem;
+    text-align: left;
+  }
+  .mobileServiceToggle:hover { background: rgb(255 255 255 / 8%); }
+  .mobileServiceLinks { display: grid; gap: .1rem; padding: 0 0 .3rem .8rem; }
+  .mobileServiceLinks a { padding: .7rem 1rem; color: rgb(255 255 255 / 78%); font-size: .9rem; }
+  .mobileServiceLinks a:hover { background: rgb(255 255 255 / 8%); }
 
   .mobileMenu {
     position: absolute;

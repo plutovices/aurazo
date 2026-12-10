@@ -30,12 +30,10 @@ const batteryBenefits = [
 ];
 
 const applications = [
-  "Lighting and household electronics",
-  "Televisions, computers, routers, and communication equipment",
-  "Refrigerators and other compatible appliances",
-  "Residential backup power",
-  "Offices, shops, and commercial establishments",
-  "Solar energy storage and selected small industrial applications",
+  { number: 2, title: "Televisions, computers, routers, and communication equipment" },
+  { number: 3, title: "Refrigerators and other compatible appliances" },
+  { number: 5, title: "Offices, shops, and commercial establishments" },
+  { number: 6, title: "Solar energy storage and selected small industrial applications" },
 ];
 
 export const metadata = {
@@ -57,7 +55,7 @@ export default function AboutPage() {
       </section>
 
       <section className={styles.intro} aria-labelledby="intro-title">
-        <div className={styles.sectionLabel}> ABOUT AURAZØ</div>
+        <div className={styles.sectionLabel}> ABOUT AURAZO</div>
         <div className={styles.introContent}>
           <h2 id="intro-title">Dependable energy, designed for real life.</h2>
           <div className={styles.introCopy}>
@@ -107,7 +105,7 @@ export default function AboutPage() {
               </article>
             ))}
           </div>
-          <p className={styles.note}>AURAZØ batteries are intended to support dependable backup power and energy storage when appropriately sized and installed.</p>
+          <p className={styles.note}>AURAZO batteries are intended to support dependable backup power and energy storage when appropriately sized and installed.</p>
         </article>
 
         <article className={styles.inverterPanel}>
@@ -140,10 +138,11 @@ export default function AboutPage() {
           <p>AURAZO energy solutions are intended to serve a broad range of customers and applications.</p>
         </div>
         <div className={styles.applicationGrid}>
-          {applications.map((application, index) => (
-            <article className={styles.applicationCard} key={application}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <h3>{application}</h3>
+          {applications.map((application) => (
+            <article className={styles.applicationCard} key={application.number}>
+              <span>{String(application.number).padStart(2, "0")}</span>
+              <h3>{application.title}</h3>
+              <img className={styles.applicationImage} src="/stckbattery.png" alt="" aria-hidden="true" />
               <i aria-hidden="true">↗</i>
             </article>
           ))}
