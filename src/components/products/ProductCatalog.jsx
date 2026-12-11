@@ -6,7 +6,7 @@ import Link from "next/link";
 import styles from "../../app/products/product.module.css";
 
 const products = [
-  { id: "wall-unit", name: "Aurazo Wall Unit", category: "ENERGY STORAGE", description: "A home battery and inverter solution designed to bring reliable backup power into your everyday life.", image: "//stckbattery.pngg", imageAlt: "Aurazo home energy storage unit", caption: "A calmer kind of power" },
+  { id: "wall-unit", name: "Aurazo Wall Unit", category: "ENERGY STORAGE", description: "A home battery and inverter solution designed to bring reliable backup power into your everyday life.", image: "/stckbattery.png", imageAlt: "Aurazo home energy storage unit", caption: "A calmer kind of power" },
   { id: "tower-unit", name: "Aurazo Tower Unit", category: "HOME BACKUP", description: "A dependable home energy solution designed to keep the essentials running when you need them.", image: "/white2.png", imageAlt: "Aurazo Tower Unit product image placeholder", caption: "Power for everyday living" },
   { id: "compact-unit", name: "Aurazo Compact Unit", category: "SOLAR STORAGE", description: "A compact energy storage solution that brings flexible backup power to your home.", image: "/white2.png", imageAlt: "Aurazo Compact Unit product image placeholder", caption: "Energy, made to fit" },
 ];
