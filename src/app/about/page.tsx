@@ -137,7 +137,7 @@ export default function AboutPage() {
           <h2 id="applications-title">Power for the things that matter.</h2>
           <p>AURAZO energy solutions are intended to serve a broad range of customers and applications.</p>
         </div>
-        <div className={styles.applicationGrid}>
+        {/* <div className={styles.applicationGrid}>
           {applications.map((application) => (
             <article className={styles.applicationCard} key={application.number}>
               <span>{String(application.number).padStart(2, "0")}</span>
@@ -146,7 +146,7 @@ export default function AboutPage() {
               <i aria-hidden="true">↗</i>
             </article>
           ))}
-        </div>
+        </div> */}
       </section>
     </main>
     </AboutScrollReveal>

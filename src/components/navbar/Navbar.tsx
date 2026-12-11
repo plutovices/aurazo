@@ -137,6 +137,7 @@ useEffect(() => {
         {servicesOpen && <div className={styles.mobileServiceLinks}>
           {serviceLinks.map((item) => <Link key={item.label} href={item.href} onClick={() => { setMenuOpen(false); setServicesOpen(false); }}>{item.label}</Link>)}
         </div>}
+        <Link href="/about" onClick={() => setMenuOpen(false)}>About</Link>
         <Link href="/contact" className={styles.mobileContactButton} onClick={() => setMenuOpen(false)}>
           Contact Us
         </Link>

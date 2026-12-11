@@ -135,6 +135,9 @@
  }
 .productRoute .links,
 .productRoute .links a { color: #1a074d; }
+.productRoute .serviceDropdown { border-color: #e1e6ee; background: #fff; }
+.productRoute .serviceDropdown a { color: #263244; }
+.productRoute .serviceDropdown a:hover { background: #f2f5f9; }
 .detached:not(.productRoute) .links,
 .detached:not(.productRoute) .links a { color: #182333; }
 .detached:not(.productRoute) > a:first-child img { filter: brightness(.12); }
@@ -244,9 +247,14 @@
 
 @media (max-width: 1100px) {
   .navbar {
-    position: sticky;
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
     padding: 0.75rem 5%;
   }
+
+  :global(body) { padding-top: 75px; }
 
   .detached { width: calc(100% - 1.25rem); margin-top: .625rem; top: .625rem; }
 
@@ -266,9 +274,21 @@
   .detached:not(.productRoute) .menuToggle span { background: #263244; }
   .detached:not(.productRoute) .mobileMenu { border-color: #e1e6ee; background: #fff; }
   .detached:not(.productRoute) .mobileMenu a { color: #263244; }
+  .detached:not(.productRoute) .mobileMenu .mobileContactButton { color: #fff; }
   .detached:not(.productRoute) .mobileServiceToggle { color: #263244; }
   .detached:not(.productRoute) .mobileServiceToggle:hover,
   .detached:not(.productRoute) .mobileServiceLinks a:hover { background: rgb(24 35 51 / 6%); }
+
+  .productRoute .menuToggle { border-color: #d9dee7; background: #fff; }
+  .productRoute .menuToggle span { background: #263244; }
+  .productRoute .mobileMenu { border-color: #e1e6ee; background: #fff; }
+  .productRoute .mobileMenu a,
+  .productRoute .mobileServiceToggle { color: #263244; }
+  .productRoute .mobileMenu a:hover,
+  .productRoute .mobileServiceToggle:hover,
+  .productRoute .mobileServiceLinks a:hover { background: rgb(24 35 51 / 6%); }
+  .productRoute .mobileServiceLinks a { color: #526071; }
+  .productRoute .mobileMenu .mobileContactButton { color: #fff; }
 
   .links,
   .navbar > .contactButton {
