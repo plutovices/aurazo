@@ -42,6 +42,7 @@ export default function ProductCatalog() {
           </div>
           <div className={styles.productVisual}>
             <div className={styles.visualOrb} aria-hidden="true" />
+            {console.log("Product image:", product.image)};
             <Image src={product.image} alt={product.imageAlt} width={790} height={1160} sizes="(max-width: 760px) 80vw, 40vw" />
             <span className={styles.visualCaption}>{product.caption}</span>
           </div>
